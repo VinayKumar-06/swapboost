@@ -4,6 +4,8 @@
 
 **Understand memory pressure before changing anything.**
 
+[![Rust](https://img.shields.io/badge/Rust-0f766e?style=flat-square)](#start-here) [![Windows + Linux](https://img.shields.io/badge/Windows_%2B_Linux-1e293b?style=flat-square)](https://github.com/VinayKumar-06/swapboost) [![MIT license](https://img.shields.io/badge/license-MIT-166534?style=flat-square)](LICENSE)
+
 [![CI](https://github.com/VinayKumar-06/swapboost/actions/workflows/ci.yml/badge.svg)](https://github.com/VinayKumar-06/swapboost/actions/workflows/ci.yml)
 
 SwapBoost is an MIT-licensed, local, read-only memory diagnostic CLI for Windows and Linux. Version 0.1 is an early foundation, not an automatic optimizer or a performance guarantee. It does not create physical RAM, clear caches, allocate swap, edit settings, or require administrator access.
@@ -42,6 +44,19 @@ swapboost monitor --interval 2 --count 30
 ```
 
 Windows builds may require Microsoft's C++ build tools. If `swapboost` is not found after installation, reopen the terminal or run `cargo run -p swapboost -- status` from the repository.
+
+### Read your first monitoring session
+
+After [installation](#start-here), run `swapboost monitor --interval 2 --count 16`. The first sample is immediate. Fifteen two-second intervals give the policy about 30 seconds to observe a workload.
+
+| JSON pressure value | What to do next |
+| --- | --- |
+| `unknown` | Check platform support. Windows currently lacks a direct pressure reading. |
+| `no_elevated_signal` | Record a baseline and compare it with the workload. |
+| `observing` | Keep sampling. One spike cannot establish sustained pressure. |
+| `sustained` | Compare the timing with workload slowdowns and review the recommendation. |
+
+Use `swapboost --json monitor --interval 2 --count 16` for one JSON object per line. [Read a sample report](docs/report.md) before writing a parser.
 
 ## Commands
 
